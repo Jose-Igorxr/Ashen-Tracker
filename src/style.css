@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ash-950: #0d0d0f;
+  --color-ash-900: #16161a;
+  --color-ash-850: #1c1c22;
+  --color-ash-800: #24242c;
+  --color-ash-700: #343440;
+  --color-bone-100: #f3efe6;
+  --color-bone-200: #e5e2dc;
+  --color-bone-400: #a8a29e;
+  --color-ember-500: #f59e0b;
+  --color-ember-600: #d97706;
+  --color-crimson-500: #ef4444;
+  --color-crimson-600: #dc2626;
+  --font-serif-ds: "Palatino Linotype", "Book Antiqua", Georgia, Cambria, serif;
+}
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+    background-color: #0d0d0f;
+    color: #e5e2dc;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+.font-ds {
+  font-family: var(--font-serif-ds);
+}
+
+/* Scrollbar sombria estilo Lothric */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2b34;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #464037;
+}
+
+/* ============================================================
+   CUSTOMIZAÇÃO DO LEAFLET PARA O TEMA DARK SOULS
+   ============================================================ */
+.leaflet-container {
+  background: #09090b !important;
+  font-family: system-ui, -apple-system, sans-serif !important;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid #2e2a25 !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #16161a !important;
+  color: #e5e2dc !important;
+  border-bottom: 1px solid #26262e !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #24242c !important;
+  color: #f59e0b !important;
+}
+
+.leaflet-popup-content-wrapper {
+  background: #16161a !important;
+  color: #e5e2dc !important;
+  border: 1px solid #3c342b !important;
+  border-radius: 10px !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85) !important;
+  padding: 0 !important;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  min-width: 245px;
+}
+
+.leaflet-popup-tip {
+  background: #16161a !important;
+  border: 1px solid #3c342b !important;
+}
+
+.leaflet-popup-close-button {
+  color: #a8a29e !important;
+  padding: 6px 8px 0 0 !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #f59e0b !important;
+}
+
+/* Marcadores personalizados do mapa */
+.ashen-marker-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.ashen-marker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 2px solid;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+}
+
+.ashen-marker.is-boss {
+  width: 34px;
+  height: 34px;
+  font-size: 13px;
+}
+
+.ashen-marker:hover,
+.ashen-marker.is-selected {
+  transform: scale(1.24);
+  z-index: 500 !important;
+}
+
+.ashen-marker.is-selected {
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35), 0 0 18px rgba(245, 158, 11, 0.75);
+}
+
+.ashen-marker.status-completed {
+  background: #11241c;
+  border-color: #10b981;
+  color: #6ee7b7;
+}
+
+.ashen-marker.status-available {
+  background: #23190d;
+  border-color: #f59e0b;
+  color: #fde68a;
+}
+
+.ashen-marker.status-risk {
+  background: #2b1012;
+  border-color: #ef4444;
+  color: #fecaca;
+  animation: crimsonPulse 1.9s infinite;
+}
+
+.ashen-marker.status-blocked {
+  background: #1b1b22;
+  border-color: #52525b;
+  color: #a1a1aa;
+  opacity: 0.85;
+}
+
+.ashen-marker.status-locked {
+  background: #1c0b0d;
+  border-color: #7f1d1d;
+  color: #f87171;
+  opacity: 0.7;
+}
+
+@keyframes crimsonPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65), 0 4px 12px rgba(0, 0, 0, 0.8);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0), 0 4px 14px rgba(220, 38, 38, 0.45);
+  }
+}
